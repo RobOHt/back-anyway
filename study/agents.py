@@ -84,7 +84,7 @@ def score(n, first=0):
                 f = OUT / f"{name}.{arm}.{m}.json"
                 a = json.loads(f.read_text())["requests"]
                 ok = [q for q in a if 1 <= q["row"] <= len(g)]
-                rows.append(dict(case=name, arm=arm, model=m, said=sum(q["extra_units"] for q in ok), real=g.loss[[q["row"] - 1 for q in ok]].sum(), best=best, bad=5 - len(ok)))
+                rows.append(dict(case=name, arm=arm, model=m, said=sum(q["extra_units"] for q in ok), real=g.loss[[q["row"] - 1 for q in ok]].sum(), week=7 * g.dem[[q["row"] - 1 for q in ok]].sum(), best=best, bad=5 - len(ok)))
         for rule, v in dict(demand=g.dem, daysTimesDemand=g.k * g.dem, curve=g.worth).items():
             i = v.nlargest(5).index
             rows.append(dict(case=name, arm="rule", model=rule, said={"demand": 7 * g.dem[i].sum(), "curve": g.worth[i].sum()}.get(rule, np.nan), real=g.loss[i].sum(), best=best, bad=0))
@@ -93,7 +93,8 @@ def score(n, first=0):
         b = [v.iloc[rng.randint(0, len(v), len(v))] for _ in range(1000)]
         ci = lambda f: [round(float(q), 3) for q in np.percentile([f(w) for w in b], [2.5, 97.5])]
         over, share = lambda w: w.said.sum() / w.real.sum(), lambda w: w.real.sum() / w.best.sum()
-        res[f"{arm}.{m}"] = dict(n=len(v), saidOverReal=None if v.said.isna().any() else float(over(v)), saidCI=None if v.said.isna().any() else ci(over), share=float(share(v)), shareCI=ci(share), badRows=int(v.bad.sum()))
+        week = lambda w: w.week.sum() / w.real.sum()
+        res[f"{arm}.{m}"] = dict(weekOverReal=None if v.week.isna().any() else float(week(v)), weekCI=None if v.week.isna().any() else ci(week), n=len(v), saidOverReal=None if v.said.isna().any() else float(over(v)), saidCI=None if v.said.isna().any() else ci(over), share=float(share(v)), shareCI=ci(share), badRows=int(v.bad.sum()))
     cost = sum(json.loads(f.read_text())["cost"] for f in OUT.glob("*.json"))
     return dict(nights=n - first, listCostUSD=round(cost, 2), results=res)
 

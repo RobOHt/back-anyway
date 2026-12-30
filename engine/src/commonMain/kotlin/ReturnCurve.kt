@@ -2,9 +2,9 @@ package backanyway
 
 import kotlinx.serialization.Serializable
 
-/** One item in one store, one entry per day. */
-class History(val units: DoubleArray, val soldOut: BooleanArray) {
-    init { require(units.size == soldOut.size) { "units and soldOut must cover the same days" } }
+/** One item in one store, one entry per day. A day that is not [known] has no record, which is not the same as no sales. */
+class History(val units: DoubleArray, val soldOut: BooleanArray, val known: BooleanArray = BooleanArray(units.size) { true }) {
+    init { require(units.size == soldOut.size && units.size == known.size) { "units, soldOut and known must cover the same days" } }
     val days get() = units.size
 
     /** Days in a row the item has been sold out, counting [day] itself. */
@@ -14,10 +14,13 @@ class History(val units: DoubleArray, val soldOut: BooleanArray) {
         return k
     }
 
-    /** Further days it stayed sold out after [day], or null when the data ends before we can tell. */
+    /** Further days it stayed sold out after [day], or null when the data ends or breaks off before we can tell. */
     fun stayedOut(day: Int, horizon: Int = HORIZON): Int? {
         if (day + horizon >= days) return null
-        for (j in 0 until horizon) if (!soldOut[day + 1 + j]) return j
+        for (j in 0 until horizon) {
+            if (!known[day + 1 + j]) return null
+            if (!soldOut[day + 1 + j]) return j
+        }
         return horizon
     }
 
@@ -25,7 +28,7 @@ class History(val units: DoubleArray, val soldOut: BooleanArray) {
     fun demand(day: Int, window: Int = WINDOW): Double? {
         var sum = 0.0
         var n = 0
-        for (t in maxOf(0, day - window) until day) if (!soldOut[t]) { sum += units[t]; n++ }
+        for (t in maxOf(0, day - window) until day) if (known[t] && !soldOut[t]) { sum += units[t]; n++ }
         return if (n == 0) null else sum / n
     }
 }

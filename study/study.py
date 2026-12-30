@@ -107,7 +107,13 @@ def main():
     R["lead"] = {}
     for lead in (1, 2, 3):
         real = np.maximum(te.rem - (lead - 1), 0) * (te.dem + te.aft) / 2
-        R["lead"][lead] = dict(week=float(W.sum() / real.sum()), curve=float(worth(c, te.k, te.dem, lead).sum() / real.sum()))
+        R["lead"][lead] = dict(week=float(((HORIZON + 1 - lead) * te.dem).sum() / real.sum()), curve=float(worth(c, te.k, te.dem, lead).sum() / real.sum()))
+    # The headline rests on what counts as "back". Two stricter readings of the same outages.
+    H = z["H"]; ii, tt = te.i.values, te.t.values; mid = (te.dem + te.aft).values / 2
+    nxt = np.stack([H[ii, tt + j] for j in range(1, HORIZON + 1)], 1)
+    full = lambda ok: np.where(ok.any(1), ok.argmax(1), HORIZON)
+    R["stricter"] = dict(backMeansOutHalfTheDayAtMost=float(W.sum() / (full(nxt <= 8) * mid).sum()),
+                         everySoldOutDayThatWeek=float(W.sum() / ((nxt >= 16).sum(1) * mid).sum()))
     # ranking
     from sklearn.ensemble import HistGradientBoostingRegressor as GB
     F = ["k", "av", "dem", "others", "c1"]
@@ -123,9 +129,9 @@ def main():
             pick[r] = np.isin(te.index, o.groupby(["city", "t"]).head(K).index)
         best = L * pick["perfect"]
         R["ranking"][K] = {r: dict(share=float((L * p).sum() / best.sum()),
-                                   ci=boot(te.s, lambda w, p=p: (L * p * w).sum() / (best * w).sum(), 300)) for r, p in pick.items()}
+                                   ci=boot(te.s, lambda w, p=p: (L * p * w).sum() / (best * w).sum())) for r, p in pick.items()}
         d = (L * pick["curve"], L * pick["demand"], best)
-        R["ranking"][K]["curveMinusDemand"] = boot(te.s, lambda w: ((d[0] - d[1]) * w).sum() / (d[2] * w).sum(), 300)
+        R["ranking"][K]["curveMinusDemand"] = boot(te.s, lambda w: ((d[0] - d[1]) * w).sum() / (d[2] * w).sum())
     # does the demand yardstick hold where the answer is known? hide in-stock days and predict them
     Q = z["Q"]; rng = np.random.RandomState(2); ii = rng.randint(0, len(Q), 300000); tt = rng.randint(CUT, Q.shape[1] - 14, 300000)
     ok = ~out[ii, tt]; ii, tt = ii[ok], tt[ok]

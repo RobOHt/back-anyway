@@ -4,6 +4,11 @@
   "listCostUSD": 3.07,
   "results": {
    "curve.haiku": {
+    "weekOverReal": 13.341904415844065,
+    "weekCI": [
+     10.153,
+     18.61
+    ],
     "n": 80,
     "saidOverReal": 1.6612271279024389,
     "saidCI": [
@@ -18,6 +23,11 @@
     "badRows": 0
    },
    "curve.sonnet": {
+    "weekOverReal": 13.15826715051507,
+    "weekCI": [
+     9.977,
+     18.502
+    ],
     "n": 80,
     "saidOverReal": 1.6553500751218506,
     "saidCI": [
@@ -32,6 +42,11 @@
     "badRows": 0
    },
    "plain.haiku": {
+    "weekOverReal": 14.444850184257033,
+    "weekCI": [
+     10.721,
+     21.381
+    ],
     "n": 80,
     "saidOverReal": 10.965270497577027,
     "saidCI": [
@@ -46,6 +61,11 @@
     "badRows": 0
    },
    "plain.sonnet": {
+    "weekOverReal": 13.399576215674372,
+    "weekCI": [
+     9.833,
+     19.176
+    ],
     "n": 80,
     "saidOverReal": 5.040284637586172,
     "saidCI": [
@@ -60,6 +80,8 @@
     "badRows": 0
    },
    "rule.curve": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 80,
     "saidOverReal": 1.6526910505201664,
     "saidCI": [
@@ -74,6 +96,8 @@
     "badRows": 0
    },
    "rule.daysTimesDemand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 80,
     "saidOverReal": null,
     "saidCI": null,
@@ -85,6 +109,8 @@
     "badRows": 0
    },
    "rule.demand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 80,
     "saidOverReal": 16.424096939082848,
     "saidCI": [
@@ -99,6 +125,11 @@
     "badRows": 0
    },
    "warned.haiku": {
+    "weekOverReal": 13.62373967876868,
+    "weekCI": [
+     10.081,
+     18.912
+    ],
     "n": 80,
     "saidOverReal": 7.495003364500528,
     "saidCI": [
@@ -113,6 +144,11 @@
     "badRows": 0
    },
    "warned.sonnet": {
+    "weekOverReal": 12.421198104988159,
+    "weekCI": [
+     9.59,
+     17.941
+    ],
     "n": 80,
     "saidOverReal": 4.330236060415363,
     "saidCI": [
@@ -133,6 +169,11 @@
   "listCostUSD": 3.07,
   "results": {
    "curve.haiku": {
+    "weekOverReal": 11.97080824640996,
+    "weekCI": [
+     8.193,
+     19.193
+    ],
     "n": 40,
     "saidOverReal": 1.545804670270445,
     "saidCI": [
@@ -147,6 +188,11 @@
     "badRows": 0
    },
    "curve.sonnet": {
+    "weekOverReal": 11.885142885434856,
+    "weekCI": [
+     8.262,
+     18.501
+    ],
     "n": 40,
     "saidOverReal": 1.541610488442824,
     "saidCI": [
@@ -161,6 +207,11 @@
     "badRows": 0
    },
    "plain.haiku": {
+    "weekOverReal": 12.421976338949671,
+    "weekCI": [
+     8.42,
+     22.625
+    ],
     "n": 40,
     "saidOverReal": 9.799491406584268,
     "saidCI": [
@@ -175,6 +226,11 @@
     "badRows": 0
    },
    "plain.sonnet": {
+    "weekOverReal": 11.835961149210602,
+    "weekCI": [
+     7.731,
+     20.371
+    ],
     "n": 40,
     "saidOverReal": 4.446133437673619,
     "saidCI": [
@@ -189,6 +245,8 @@
     "badRows": 0
    },
    "rule.curve": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": 1.540855582766165,
     "saidCI": [
@@ -203,6 +261,8 @@
     "badRows": 0
    },
    "rule.daysTimesDemand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": null,
     "saidCI": null,
@@ -214,6 +274,8 @@
     "badRows": 0
    },
    "rule.demand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": 14.021146813569095,
     "saidCI": [
@@ -228,6 +290,11 @@
     "badRows": 0
    },
    "warned.haiku": {
+    "weekOverReal": 12.531175099559364,
+    "weekCI": [
+     8.66,
+     18.754
+    ],
     "n": 40,
     "saidOverReal": 7.14854508277113,
     "saidCI": [
@@ -242,6 +309,11 @@
     "badRows": 0
    },
    "warned.sonnet": {
+    "weekOverReal": 10.384433878077028,
+    "weekCI": [
+     7.098,
+     16.501
+    ],
     "n": 40,
     "saidOverReal": 3.5605084508031344,
     "saidCI": [
@@ -262,6 +334,11 @@
   "listCostUSD": 3.07,
   "results": {
    "curve.haiku": {
+    "weekOverReal": 14.920083703055989,
+    "weekCI": [
+     10.1,
+     23.261
+    ],
     "n": 40,
     "saidOverReal": 1.7940823834087616,
     "saidCI": [
@@ -276,6 +353,11 @@
     "badRows": 0
    },
    "curve.sonnet": {
+    "weekOverReal": 14.614389845198465,
+    "weekCI": [
+     10.045,
+     23.197
+    ],
     "n": 40,
     "saidOverReal": 1.7854385495857354,
     "saidCI": [
@@ -290,6 +372,11 @@
     "badRows": 0
    },
    "plain.haiku": {
+    "weekOverReal": 16.95846081856323,
+    "weekCI": [
+     10.739,
+     31.641
+    ],
     "n": 40,
     "saidOverReal": 12.41386044655923,
     "saidCI": [
@@ -304,6 +391,11 @@
     "badRows": 0
    },
    "plain.sonnet": {
+    "weekOverReal": 15.25251278232365,
+    "weekCI": [
+     10.301,
+     25.916
+    ],
     "n": 40,
     "saidOverReal": 5.744373839621261,
     "saidCI": [
@@ -318,6 +410,8 @@
     "badRows": 0
    },
    "rule.curve": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": 1.780198258403225,
     "saidCI": [
@@ -332,6 +426,8 @@
     "badRows": 0
    },
    "rule.daysTimesDemand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": null,
     "saidCI": null,
@@ -343,6 +439,8 @@
     "badRows": 0
    },
    "rule.demand": {
+    "weekOverReal": null,
+    "weekCI": null,
     "n": 40,
     "saidOverReal": 19.44526399247118,
     "saidCI": [
@@ -357,6 +455,11 @@
     "badRows": 0
    },
    "warned.haiku": {
+    "weekOverReal": 14.810794917989057,
+    "weekCI": [
+     9.889,
+     24.282
+    ],
     "n": 40,
     "saidOverReal": 7.8714251580715775,
     "saidCI": [
@@ -371,6 +474,11 @@
     "badRows": 0
    },
    "warned.sonnet": {
+    "weekOverReal": 15.076679141371939,
+    "weekCI": [
+     10.099,
+     26.455
+    ],
     "n": 40,
     "saidOverReal": 5.333787204676242,
     "saidCI": [

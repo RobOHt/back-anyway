@@ -1,6 +1,6 @@
 # Back Anyway
 
-What was one fix worth? A sold out item gets flagged, somebody requests stock, and sales recover within days. Most of the time they would have recovered anyway.
+What was one fix worth? A sold out item gets flagged, somebody requests stock, and sales recover within days. Often they would have recovered anyway.
 
 **Live: https://back-anyway.robinzhongsh2.workers.dev**
 
@@ -19,10 +19,11 @@ On 50,000 store items from [FreshRetailNet-50K](https://huggingface.co/datasets/
 | | |
 |---|---|
 | Newly sold out items selling again the next day | 71% |
-| A week of sales at risk, against what the outage went on to cost | 9.9 times too high (95% interval 9.3 to 10.6) |
+| A week of sales at risk, against what the outage went on to cost | 9.9 times too high (95% interval 9.3 to 10.6). With other readings of "back", 6.7 and 4.6 times |
 | The return curve, on stores and weeks it never saw | 1.11 times (1.06 to 1.16) |
-| Claude Haiku 5.5 valuing its own five picks from the list, 80 nights | 11.0 times too high |
-| Claude Sonnet 5.6, same | 5.0 times too high |
+| A week of sales at risk on the picks of two models, 80 evening lists | 14.4 and 13.4 times too high |
+| Claude Haiku 5.5 valuing those picks | 11.0 times too high |
+| Claude Sonnet 5.6 valuing those picks | 5.0 times too high |
 | Either one, once it sees the return history | 1.7 times |
 
 The curve is for the value of a request. For the order of the list, days out times daily sales did just as well. The [evidence page](https://back-anyway.robinzhongsh2.workers.dev/evidence) has the intervals and what this does not show. The main limits are that it is one fresh food retailer that restocks daily, and that nobody ran an experiment.
@@ -61,6 +62,7 @@ uv run study/agents.py score 80     # `run 80` asks the models again through the
 - The study is Python and the site is Kotlin. A test makes both compute the curve and the worth for the same 400 items and compares every value.
 - The pages read their numbers from the study's output files.
 - `uat/flows.mjs` walks every flow in Chromium and WebKit, on a desktop and a phone size, and once without JavaScript. Screenshots are in `docs/uat/`.
-- [PROTOCOL.md](PROTOCOL.md) was written before the final numbers and says what I had already seen.
+- [PROTOCOL.md](PROTOCOL.md) was written before the study's numbers. It says what I had already seen, and what was added later.
+- A separate reviewer was asked to break it, and recomputed the study from the raw files. Everything they found is fixed, and most of it is now a test.
 
 MIT licence. The data in `data/`, `public/sample.csv` and the test fixture is cut from FreshRetailNet-50K by Dingdong, CC BY 4.0.

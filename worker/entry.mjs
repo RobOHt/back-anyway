@@ -22,7 +22,8 @@ export class Meter extends DurableObject {
 }
 
 async function assist(request, env, url) {
-  const form = await request.formData();
+  let form;
+  try { form = await request.formData(); } catch { return new Response("Send the form fields p and sort.", { status: 400 }); }
   const p = String(form.get("p") ?? ""), sort = String(form.get("sort") ?? "");
   const history = url.searchParams.get("mode") === "history";
   const say = (m) => html(site.problem(p, m, sort));
@@ -58,7 +59,7 @@ export default {
     const next = night === null ? null : site.after(p, night, picks, sort);
     // Without JavaScript the form is a plain page load, so send it on to the clean link.
     if (next && !fragment) return Response.redirect(new URL(next, url), 303);
-    const body = site.get(url.pathname, p, night, picks, sort, fragment);
+    const body = site.get(url.pathname.replace(/(.)\/+$/, "$1"), p, night, picks, sort, fragment);
     return body === null || body === undefined ? html(site.notFound(), 404) : html(body, 200, next ? { "HX-Push-Url": next } : {});
   },
 };

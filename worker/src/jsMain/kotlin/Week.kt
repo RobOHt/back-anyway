@@ -31,7 +31,7 @@ private fun SECTION.evening(r: Replay, sort: Rule, proposal: Proposal?, checked:
         div("top") {
             div {
                 h2 { +"${weekday(r.data, r.night)} evening" }
-                p("sub") { +"${open.size} items were sold out all day in your 20 stores. You can send $REQUESTS urgent requests. Each one puts its item back on the shelf tomorrow." }
+                p("sub") { +"${open.size} items were sold out all day in your 20 stores. You can send $REQUESTS urgent requests. In this replay every request works and puts its item back on the shelf tomorrow." }
             }
         }
         proposal?.let { advice(r, it) }
@@ -101,7 +101,7 @@ private fun SECTION.lastNight(r: Replay) {
 private fun FlowContent.tally(t: Totals) = ul("tally") {
     for ((name, value, kind) in listOf(
         Triple("Sales at risk on your requests", fix(t.atRisk), "risk"), Triple("Worth, by the return curve", fix(t.worth), "worth"),
-        Triple("Really added", fix(t.earned), ""), Triple("Back the next day anyway", "${t.backAnyway} of ${t.sent}", ""),
+        Triple("Added in the replay", fix(t.earned), ""), Triple("Back the next day anyway", "${t.backAnyway} of ${t.sent}", ""),
     )) li { span { +name }; b(kind) { +value } }
 }
 
@@ -120,13 +120,13 @@ private fun SECTION.finished(r: Replay) {
     h2 { +"The week is over" }
     p("lead") {
         if (t.sent == 0) +"You sent no requests, so nothing was added."
-        else +"Every item you asked for was selling again the next day. ${t.backAnyway} of ${t.sent} would have been anyway."
+        else +"In this replay every item you asked for was back the next day. ${t.backAnyway} of ${t.sent} would have been anyway."
     }
     if (t.sent > 0) tally(t)
-    val rows = listOf("You" to t.earned) + listOf(Rule.AT_RISK to "Highest sales at risk", Rule.DAYS_TIMES_DEMAND to "Days out × daily sales", Rule.WORTH to "Return curve", Rule.HINDSIGHT to "Hindsight, night by night")
+    val rows = listOf("You" to t.earned) + listOf(Rule.AT_RISK to "Highest sales at risk", Rule.DAYS_TIMES_DEMAND to "Days out × daily sales", Rule.WORTH to "Return curve", Rule.HINDSIGHT to "Knowing the future each night")
         .map { (rule, name) -> name to Replay.by(rule, r.data, r.curve).totals.earned }
     val max = rows.maxOf { it.second }.coerceAtLeast(1.0)
-    bars("Units really added by $REQUESTS requests a night, same week", max, rows.mapIndexed { i, (n, v) -> Bar(n, v, fix(v), if (i == 0) "blue" else "grey") })
+    bars("Units added by up to $REQUESTS requests a night, same week", max, rows.mapIndexed { i, (n, v) -> Bar(n, v, fix(v), if (i == 0) "blue" else "grey") })
     p("sub") { +"One week in 20 stores is mostly luck. The "; a("/evidence") { +"evidence page" }; +" has the same comparison over all test stores." }
     p { a("/week", classes = "button") { attributes["hx-get"] = "/week"; attributes["hx-target"] = "#week"; attributes["hx-swap"] = "outerHTML show:#week:top"; attributes["hx-push-url"] = "true"; +"Play the week again" } }
 }

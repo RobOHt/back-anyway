@@ -22,7 +22,7 @@ class Site(week: String, results: String, agents: String, private val css: Strin
             // Sending the same evening twice, by going back or reloading, must not send it for the next evening too.
             val sent = night != null && night == r.night && !r.finished
             if (sent) r = Replay(data, study.curve, r.picks + listOf(ids))
-            val html = week(r, rule(sort), checked = if (night == null) ids.toSet() else emptySet())
+            val html = week(r, rule(sort), checked = if (night == null) ids.take(REQUESTS).toSet() else emptySet())
             if (fragment) html else home(study, css, html)
         }
         "/evidence" -> evidence(study, css)
@@ -79,7 +79,8 @@ class Site(week: String, results: String, agents: String, private val css: Strin
 @JsExport
 fun checkFile(text: String, arrives: Int): String = try {
     val f = readSales(text)
-    reportHtml(f, report(f, arrives), arrives)
-} catch (e: BadFile) { oops(e.message!!) } catch (e: NotEnoughHistory) { oops("No sold out day in this file has a known ending yet, so there is nothing to learn from.") }
+    try { reportHtml(f, report(f, arrives), arrives) }
+    catch (e: NotEnoughHistory) { oops((listOf("No sold out day in this file has a known ending, so there is nothing to learn from.") + f.warnings).joinToString(" ")) }
+} catch (e: BadFile) { oops(e.message!!) }
 
 private fun oops(m: String) = "<p class=\"warn\" role=\"alert\">" + m.replace("&", "&amp;").replace("<", "&lt;") + "</p>"

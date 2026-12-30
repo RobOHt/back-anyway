@@ -21,3 +21,9 @@ Written on 2026-12-30, before the numbers in `study/results.json` were made.
 **Split.** The curve is learned on practice stores before day 62 and scored on the other stores from day 62 on. A store is practice when the md5 of its number is even.
 
 **Uncertainty.** 95% intervals from 1,000 resamples of whole stores.
+
+## Added after the first numbers
+
+- **The AI planner test** (`study/agents.py`) is not covered by the text above. It uses 80 city evenings drawn at random from test stores with at least 15 sold out items, on 25 calendar dates. A list longer than 25 rows was cut to 25 random rows. The prompts were fixed before the first run. The first 40 evenings were run and read, then the next 40 without changes, and both are in `study/agents.json`.
+- **Two other readings of "back"** came out of a review: the item is back only when it was out of stock for at most half the day, and every sold out day in the next seven counts, also from a new outage. The weekly figure is then too high by a smaller factor. Both are on the evidence page.
+- **Requests that arrive later** are compared with the sales at risk from the day they arrive, not with a full week.
