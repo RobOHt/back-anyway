@@ -102,6 +102,8 @@ def main():
                       curve=float(V.sum() / L.sum()), curveCI=boot(te.s, lambda w: (V * w).sum() / (L * w).sum()),
                       weekNew=float(nt.week.sum() / nt.loss.sum()), nothingToEarn=float((te.rem == 0).mean()),
                       backTomorrowNew=float((nt.rem == 0).mean()))
+    q = pd.qcut(te.dem, 4, labels=False)
+    R["value"]["daysBySales"] = [float((te.worth / te.dem)[q == i].sum() / te.rem[q == i].sum()) for i in range(4)]
     R["lead"] = {}
     for lead in (1, 2, 3):
         real = np.maximum(te.rem - (lead - 1), 0) * (te.dem + te.aft) / 2

@@ -1,0 +1,21 @@
+{
+  "name": "back-anyway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./gradlew -q :worker:compileProductionExecutableKotlinJs && node worker/assets.mjs",
+    "test": "./gradlew :engine:allTests :worker:jsNodeTest",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "esbuild": "^0.28.0",
+    "htmx.org": "2.0.11",
+    "wrangler": "4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}

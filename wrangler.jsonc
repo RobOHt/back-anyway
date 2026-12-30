@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "back-anyway",
+  "main": "worker/entry.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "rules": [{ "type": "Text", "globs": ["**/*.css"] }],
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1331", "simple": { "limit": 8, "period": 60 } }],
+  "observability": { "enabled": true }
+}

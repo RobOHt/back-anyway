@@ -1,0 +1,8 @@
+.data
+.gradle
+.kotlin
+build/
+node_modules/
+/dist/
+.wrangler
+__pycache__

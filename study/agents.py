@@ -75,9 +75,9 @@ def jobs(n):
                 yield OUT / f"{name}.{arm}.{m}.json", model, SYSTEM + (WARN if arm == "warned" else ""), prompt(g, arm)
 
 
-def score(n):
+def score(n, first=0):
     rows = []
-    for name, g in cases(n):
+    for name, g in cases(n)[first:]:
         best = g.loss.nlargest(5).sum()
         for arm in ("plain", "warned", "curve"):
             for m in MODELS:
@@ -93,11 +93,9 @@ def score(n):
         b = [v.iloc[rng.randint(0, len(v), len(v))] for _ in range(1000)]
         ci = lambda f: [round(float(q), 3) for q in np.percentile([f(w) for w in b], [2.5, 97.5])]
         over, share = lambda w: w.said.sum() / w.real.sum(), lambda w: w.real.sum() / w.best.sum()
-        res[f"{arm}.{m}"] = dict(n=len(v), saidOverReal=float(over(v)), saidCI=ci(over), share=float(share(v)), shareCI=ci(share), badRows=int(v.bad.sum()))
+        res[f"{arm}.{m}"] = dict(n=len(v), saidOverReal=None if v.said.isna().any() else float(over(v)), saidCI=None if v.said.isna().any() else ci(over), share=float(share(v)), shareCI=ci(share), badRows=int(v.bad.sum()))
     cost = sum(json.loads(f.read_text())["cost"] for f in OUT.glob("*.json"))
-    (ROOT / "study/agents.json").write_text(json.dumps(dict(cases=n, listCostUSD=round(cost, 2), results=res), indent=1).replace("NaN", "null"))
-    for k, v in res.items(): print(k, v)
-    print("cost", cost)
+    return dict(nights=n - first, listCostUSD=round(cost, 2), results=res)
 
 
 if __name__ == "__main__":
@@ -105,4 +103,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         OUT.mkdir(exist_ok=True)
         with ThreadPoolExecutor(30) as p: print("cost", sum(p.map(ask, jobs(n))))
-    else: score(n)
+    else:
+        r = dict(together=score(n), firstSet=score(40), secondSet=score(n, 40)) if n > 40 else dict(together=score(n))
+        (ROOT / "study/agents.json").write_text(json.dumps(r, indent=1))
+        for part, v in r.items():
+            for k, w in v["results"].items(): print(part, k, w)
