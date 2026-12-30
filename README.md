@@ -14,7 +14,7 @@ What was one fix worth? A sold out item gets flagged, somebody requests stock, a
 
 ## What I found
 
-On 50,000 store items from [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), which records real out of stock hours:
+On 50,000 item histories from [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), which records real out of stock hours:
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ On 50,000 store items from [FreshRetailNet-50K](https://huggingface.co/datasets/
 | Claude Sonnet 5.6 valuing those picks | 5.0 times too high |
 | Either one, once it sees the return history | 1.7 times |
 
-The curve is for the value of a request. For the order of the list, days out times daily sales did just as well. The [evidence page](https://back-anyway.robinzhongsh2.workers.dev/evidence) has the intervals and what this does not show. The main limits are that it is one fresh food retailer that restocks daily, and that nobody ran an experiment.
+The curve is for the value of a request. For the order of the list, days out times daily sales did just as well. The [evidence page](https://back-anyway.robinzhongsh2.workers.dev/evidence) has the intervals and what this does not show. The main limits are that it is one online grocer whose "stores" are local delivery warehouses restocked every morning, and that nobody ran an experiment.
 
 ## How it is built
 

@@ -25,7 +25,7 @@ fun page(title: String, path: String, css: String, content: MAIN.() -> Unit): St
         meta(charset = "utf-8")
         meta("viewport", "width=device-width, initial-scale=1")
         title(title)
-        meta("description", "What was one fix worth? Most sold out items come back on their own. A small tool that counts only the sales a request really adds, tested on 50,000 real store items.")
+        meta("description", "What was one fix worth? Most sold out items come back on their own. A small tool that counts only the sales a request really adds, tested on 50,000 real item histories from an online grocer.")
         meta { attributes["property"] = "og:title"; this.content = title }
         link("/icon.svg", "icon")
         style { raw(css) }

@@ -8,7 +8,7 @@ fun home(s: Study, css: String, week: String) = page("Back Anyway: what was one 
     div("hero") {
         h1 { +"What was one fix worth?" }
         p("lead") {
-            +"A sold out item gets flagged, somebody requests stock, and sales recover within days. But in ${fix(s.num("data", "items") / 1000, 0)},000 real store items, "
+            +"A sold out item gets flagged, somebody requests stock, and sales recover within days. But in ${fix(s.num("data", "items") / 1000, 0)},000 real item histories from an online grocer, "
             b { +"${pct(s.num("all", "backTomorrow"))} of newly sold out items were selling again the next day" }
             +", with only what the retailer already does about stock."
         }
@@ -58,7 +58,7 @@ fun evidence(s: Study, css: String) = page("Evidence · Back Anyway", "/evidence
 
         h2 { +"What this does not show" }
         ul("plain") {
-            li { +"This is one fresh food retailer that restocks daily. A chain with weekly deliveries will have a much slower curve. That is why the curve is learned from each retailer’s own history, which you can try under "; a("/your-data") { +"Your data" }; +"." }
+            li { +"This is one online grocer. Its “stores” are local warehouses that deliver fresh food nearby and are restocked every morning, so there are no shoppers walking past a gap. A chain with weekly deliveries will probably have a much slower curve. That is why the curve is learned from each retailer’s own history, which you can try under "; a("/your-data") { +"Your data" }; +"." }
             li { +"Nobody ran an experiment. “Without help” means without a flag from a tool like this. People at the retailer may well have chased some of this stock. The clean way to measure is to hold back a few requests at random." }
             li { +"One curve for everyone is right on average and off in places. By city, its value ran from ${fix(s.cities.filter { it.first >= 200 }.minOf { it.second })}× to ${fix(s.cities.filter { it.first >= 200 }.maxOf { it.second })}× of the real cost, among cities with 200 or more cases." }
             li { +"What an outage cost is itself an estimate: the days out times average sales before and after. On days with stock, where the answer is known, that estimate is ${fix((s.num("yardstick", "predictedOverActual") - 1) * 100, 0)}% high." }
